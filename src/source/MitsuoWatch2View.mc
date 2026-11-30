@@ -77,15 +77,17 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
         var clock = System.getClockTime();
         var minuteAngle = clock.min / 60.0 * 2 * Math.PI;
         var hourAngle = ((clock.hour % 12) * 60 + clock.min) / 720.0 * 2 * Math.PI;
-        drawHand(dc, cx, cy, s, hourAngle, 65);
+        drawHand(dc, cx, cy, s, hourAngle, 72);
         drawHand(dc, cx, cy, s, minuteAngle, 100);
 
-        dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(cx, cy, 8 * s);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx, cy, 8.5 * s);
+        dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(s > 1.4 ? 2 : 1);
+        dc.drawCircle(cx, cy, 5 * s);
+        dc.setPenWidth(1);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(cx, cy, 6 * s);
-        dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(cx, cy, 2.5 * s);
+        dc.fillCircle(cx, cy, 1.5 * s);
     }
 
     // An AMOLED screen in always-on mode allows only a few lit pixels and none that stay lit
@@ -97,7 +99,7 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
         dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         dc.drawLine(cx + 16 * s * Math.sin(hourAngle), cy - 16 * s * Math.cos(hourAngle),
-                cx + 65 * s * Math.sin(hourAngle), cy - 65 * s * Math.cos(hourAngle));
+                cx + 72 * s * Math.sin(hourAngle), cy - 72 * s * Math.cos(hourAngle));
         dc.drawLine(cx + 16 * s * Math.sin(minuteAngle), cy - 16 * s * Math.cos(minuteAngle),
                 cx + 100 * s * Math.sin(minuteAngle), cy - 100 * s * Math.cos(minuteAngle));
         dc.setPenWidth(1);
