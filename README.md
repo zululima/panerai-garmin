@@ -2,7 +2,7 @@
 
 ![Garmin watch face with mint hour dots, a green bird, heart rate, date, battery and steps](src/misc/simulation.png)
 
-A watch face for Mitsuo's Garmin Instinct 3 AMOLED 50 mm, drawn after a photo of the first one on
+A watch face for Mitsuo's Garmin Instinct 3 AMOLED 50 mm, drawn after Mitsuo's own 2021 design for
 a fenix 6 Pro: mint hour dots and hands, the green bird, heart rate, weekday and date, battery with
 days left, and steps. In always-on mode it shows only the two hands as thin lines. The picture is
 the fenix 6 Pro build in Garmin's simulator, which the face still supports. How it was made, prompt
