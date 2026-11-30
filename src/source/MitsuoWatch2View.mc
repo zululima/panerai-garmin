@@ -31,6 +31,15 @@ const BIRD_FEET = [
     [0.1, 6.8, -0.4, 9.8], [-0.4, 9.8, -5.0, 11.0], [-0.4, 9.8, -2.5, 12.0],
     [-0.4, 9.8, 0.6, 11.6], [-0.4, 9.8, 3.1, 10.8]
 ] as Array<[Float, Float, Float, Float]>;
+// The heart of Mitsuo's 2021 mockup, matched to it as a smooth outline.
+const HEART_SHAPE = [
+    [0.0, -7.5], [0.7, -7.9], [1.5, -8.4], [2.4, -8.7], [3.4, -8.9], [4.4, -8.9], [5.8, -8.8],
+    [7.1, -8.2], [8.2, -7.4], [9.0, -6.3], [9.6, -5.0], [9.8, -3.6], [9.6, -2.2], [9.2, -0.9],
+    [8.4, 0.4], [7.5, 1.7], [6.3, 3.1], [4.8, 4.5], [3.2, 6.0], [1.6, 7.6], [0.7, 8.4],
+    [0.0, 8.6], [-0.7, 8.4], [-1.6, 7.6], [-3.2, 6.0], [-4.8, 4.5], [-6.3, 3.1], [-7.5, 1.7],
+    [-8.4, 0.4], [-9.2, -0.9], [-9.6, -2.2], [-9.8, -3.6], [-9.6, -5.0], [-9.0, -6.3], [-8.2, -7.4],
+    [-7.1, -8.2], [-5.8, -8.8], [-4.4, -8.9], [-3.4, -8.9], [-2.4, -8.7], [-1.5, -8.4], [-0.7, -7.9]
+] as Array<[Float, Float]>;
 
 class MitsuoWatch2View extends WatchUi.WatchFace {
 
@@ -118,9 +127,10 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
     }
 
     private function fillStadium(dc as Graphics.Dc, x as Float, top as Float, bottom as Float, hw as Float) as Void {
-        dc.fillRectangle(x - hw, top + hw, 2 * hw, bottom - top - 2 * hw);
-        dc.fillCircle(x, top + hw, hw);
-        dc.fillCircle(x, bottom - hw, hw);
+        var width = Math.round(2 * hw).toNumber();
+        var left = Math.round(x - hw).toNumber();
+        var y = Math.round(top).toNumber();
+        dc.fillRoundedRectangle(left, y, width, Math.round(bottom).toNumber() - y, width / 2);
     }
 
     private function drawBird(dc as Graphics.Dc, bx as Float, by as Float, s as Float) as Void {
@@ -175,12 +185,13 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
 
     private function drawHeartRate(dc as Graphics.Dc, cx as Float, cy as Float, s as Float) as Void {
         var hx = cx - 98 * s;
-        var hy = cy + 3 * s;
-        var r = 5.2 * s;
+        var hy = cy + 4.5 * s;
+        var points = new Array<[Float, Float]>[HEART_SHAPE.size()];
+        for (var i = 0; i < HEART_SHAPE.size(); i++) {
+            points[i] = [hx + HEART_SHAPE[i][0] * s, hy + HEART_SHAPE[i][1] * s];
+        }
         dc.setColor(LEAF, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(hx - r, hy - 2 * s, r);
-        dc.fillCircle(hx + r, hy - 2 * s, r);
-        dc.fillPolygon([[hx - 2 * r, hy - s], [hx + 2 * r, hy - s], [hx, hy + 8.5 * s]]);
+        dc.fillPolygon(points);
 
         var rate = heartRate();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
