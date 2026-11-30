@@ -23,7 +23,7 @@ Build:
 
 ```bash
 SDK="$(cat ~/Library/Application\ Support/Garmin/ConnectIQ/current-sdk.cfg)" && \
-  "${SDK}bin/monkeyc" -d fenix6pro -f monkey.jungle -o bin/MitsuoWatch2.prg \
+  "${SDK}bin/monkeyc" -d fenix6pro -f src/monkey.jungle -o bin/MitsuoWatch2.prg \
   -y developer_key.der
 ```
 
