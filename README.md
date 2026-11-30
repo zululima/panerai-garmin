@@ -5,7 +5,8 @@
 A watch face for Mitsuo's Garmin Instinct 3 AMOLED 50 mm, drawn after a photo of the first one on
 a fenix 6 Pro: mint hour dots and hands, the green bird, heart rate, weekday and date, battery with
 days left, and steps. In always-on mode it shows only the two hands as thin lines. The picture is
-the fenix 6 Pro build in Garmin's simulator, which the face still supports.
+the fenix 6 Pro build in Garmin's simulator, which the face still supports. How it was made, prompt
+by prompt, is in [src/PROMPTS.md](src/PROMPTS.md).
 
 ## Build
 
