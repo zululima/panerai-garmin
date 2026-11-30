@@ -37,3 +37,12 @@ SDK="$(cat ~/Library/Application\ Support/Garmin/ConnectIQ/current-sdk.cfg)" && 
 
 To install it, copy `bin/MitsuoWatch2.prg` into `GARMIN/APPS` on the watch while it is
 connected over USB, then pick Mitsuo 2 in the watch's own list of watch faces.
+
+## License
+
+The code is free software: you can redistribute it and/or modify it under the terms of the GNU
+Affero General Public License as published by the Free Software Foundation, either version 3 of
+the License, or any later version. See [LICENSE](LICENSE).
+
+The README, the images and the other files that are not code are licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International License. See [LICENSE-PROSE](LICENSE-PROSE).
