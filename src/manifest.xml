@@ -3,6 +3,7 @@
     <iq:application id="5f741309-6537-493f-bc44-8707f14f9ffd" type="watchface" name="@Strings.AppName" entry="MitsuoWatch2App" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.3.0">
         <iq:products>
             <iq:product id="fenix6pro"/>
+            <iq:product id="instinct3amoled50mm"/>
         </iq:products>
         <iq:permissions/>
         <iq:languages>

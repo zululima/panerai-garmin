@@ -2,13 +2,15 @@
 
 ![Garmin watch face with mint hour dots, a green bird, heart rate, date, battery and steps](misc/simulation.png)
 
-A watch face for Mitsuo's Garmin fenix 6 Pro, drawn after the photo of the first one: mint hour
-dots and hands, the green bird, heart rate, weekday and date, battery with days left, and steps.
+A watch face for Mitsuo's Garmin Instinct 3 AMOLED 50 mm, drawn after a photo of the first one on
+a fenix 6 Pro: mint hour dots and hands, the green bird, heart rate, weekday and date, battery with
+days left, and steps. In always-on mode it shows only the two hands as thin lines. The picture is
+the fenix 6 Pro build in Garmin's simulator, which the face still supports.
 
 ## Build
 
-Install Garmin's SDK Manager, sign in, and download Connect IQ SDK 9.3.0 and the fenix 6 Pro
-device in it.
+Install Garmin's SDK Manager, sign in, and download Connect IQ SDK 9.3.0 and the Instinct 3 AMOLED
+50mm device in it.
 
 Make a developer key once. Git ignores it.
 
@@ -23,8 +25,8 @@ Build:
 
 ```bash
 SDK="$(cat ~/Library/Application\ Support/Garmin/ConnectIQ/current-sdk.cfg)" && \
-  "${SDK}bin/monkeyc" -d fenix6pro -f src/monkey.jungle -o bin/MitsuoWatch2.prg \
-  -y developer_key.der
+  "${SDK}bin/monkeyc" -d instinct3amoled50mm -f src/monkey.jungle \
+  -o bin/MitsuoWatch2.prg -y developer_key.der
 ```
 
 Run it in the simulator:
@@ -32,7 +34,7 @@ Run it in the simulator:
 ```bash
 SDK="$(cat ~/Library/Application\ Support/Garmin/ConnectIQ/current-sdk.cfg)" && \
   ("${SDK}bin/connectiq" &) && sleep 5 && \
-  "${SDK}bin/monkeydo" bin/MitsuoWatch2.prg fenix6pro
+  "${SDK}bin/monkeydo" bin/MitsuoWatch2.prg instinct3amoled50mm
 ```
 
 To install it, copy `bin/MitsuoWatch2.prg` into `GARMIN/APPS` on the watch while it is

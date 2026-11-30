@@ -34,8 +34,20 @@ const BIRD_FEET = [
 
 class MitsuoWatch2View extends WatchUi.WatchFace {
 
+    private var _asleep as Boolean = false;
+
     function initialize() {
         WatchFace.initialize();
+    }
+
+    function onEnterSleep() as Void {
+        _asleep = true;
+        WatchUi.requestUpdate();
+    }
+
+    function onExitSleep() as Void {
+        _asleep = false;
+        WatchUi.requestUpdate();
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
@@ -48,6 +60,12 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
         }
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
+
+        var settings = System.getDeviceSettings();
+        if (_asleep && (settings has :requiresBurnInProtection) && settings.requiresBurnInProtection) {
+            drawAlwaysOn(dc, cx, cy, s);
+            return;
+        }
 
         drawMarkers(dc, cx, cy, s);
         drawBird(dc, cx, cy + BIRD_CENTER_Y * s, s);
@@ -68,6 +86,21 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
         dc.fillCircle(cx, cy, 6 * s);
         dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(cx, cy, 2.5 * s);
+    }
+
+    // An AMOLED screen in always-on mode allows only a few lit pixels and none that stay lit
+    // for minutes, so it gets the hands alone, as thin lines that start away from the centre.
+    private function drawAlwaysOn(dc as Graphics.Dc, cx as Float, cy as Float, s as Float) as Void {
+        var clock = System.getClockTime();
+        var minuteAngle = clock.min / 60.0 * 2 * Math.PI;
+        var hourAngle = ((clock.hour % 12) * 60 + clock.min) / 720.0 * 2 * Math.PI;
+        dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawLine(cx + 16 * s * Math.sin(hourAngle), cy - 16 * s * Math.cos(hourAngle),
+                cx + 80 * s * Math.sin(hourAngle), cy - 80 * s * Math.cos(hourAngle));
+        dc.drawLine(cx + 16 * s * Math.sin(minuteAngle), cy - 16 * s * Math.cos(minuteAngle),
+                cx + 110 * s * Math.sin(minuteAngle), cy - 110 * s * Math.cos(minuteAngle));
+        dc.setPenWidth(1);
     }
 
     private function drawMarkers(dc as Graphics.Dc, cx as Float, cy as Float, s as Float) as Void {
