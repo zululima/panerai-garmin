@@ -77,7 +77,7 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
         var clock = System.getClockTime();
         var minuteAngle = clock.min / 60.0 * 2 * Math.PI;
         var hourAngle = ((clock.hour % 12) * 60 + clock.min) / 720.0 * 2 * Math.PI;
-        drawHand(dc, cx, cy, s, hourAngle, 80);
+        drawHand(dc, cx, cy, s, hourAngle, 65);
         drawHand(dc, cx, cy, s, minuteAngle, 110);
 
         dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
@@ -97,7 +97,7 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
         dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         dc.drawLine(cx + 16 * s * Math.sin(hourAngle), cy - 16 * s * Math.cos(hourAngle),
-                cx + 80 * s * Math.sin(hourAngle), cy - 80 * s * Math.cos(hourAngle));
+                cx + 65 * s * Math.sin(hourAngle), cy - 65 * s * Math.cos(hourAngle));
         dc.drawLine(cx + 16 * s * Math.sin(minuteAngle), cy - 16 * s * Math.cos(minuteAngle),
                 cx + 110 * s * Math.sin(minuteAngle), cy - 110 * s * Math.cos(minuteAngle));
         dc.setPenWidth(1);
@@ -150,7 +150,7 @@ class MitsuoWatch2View extends WatchUi.WatchFace {
     private function drawHand(dc as Graphics.Dc, cx as Float, cy as Float, s as Float, angle as Float, length as Number) as Void {
         var sin = Math.sin(angle);
         var cos = Math.cos(angle);
-        dc.setColor(OUTLINE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         fillBar(dc, cx, cy, sin, cos, 0.0, 16 * s, 1.2 * s);
         fillBar(dc, cx, cy, sin, cos, 16 * s, length * s, 4.5 * s);
         dc.setColor(MINT, Graphics.COLOR_TRANSPARENT);
